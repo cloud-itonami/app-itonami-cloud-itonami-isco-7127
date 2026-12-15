@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7127
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hvacrefrigerationservicecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7127")
+  (:iri-base "https://itonami.cloud/ns/hvac-refrigeration-service-coordination#")
+
+  (class :hvac-refrigeration-service-coordination/ServiceCall
+    (:extends [:kotoba/Resource])
+    (:implements [:hvac-refrigeration-service-coordination/DomainGovernedArtifact])
+    (:primary-key :hvac-refrigeration-service-coordination/serviceCallId)
+    (:required [:hvac-refrigeration-service-coordination/serviceCallId :hvac-refrigeration-service-coordination/customerName :hvac-refrigeration-service-coordination/facilityAddress :hvac-refrigeration-service-coordination/callTimestamp :hvac-refrigeration-service-coordination/priorityLevel :hvac-refrigeration-service-coordination/status :hvac-refrigeration-service-coordination/estimatedDurationMinutes])
+    (:invariant "A governor decision must be recorded before any state-graph transition from :govern to :decide or :commit; no service call may be dispatched")
+    (:meaning "governor"))
+
+  (class :hvac-refrigeration-service-coordination/Technician
+    (:extends [:kotoba/Resource])
+    (:implements [:hvac-refrigeration-service-coordination/DomainGovernedArtifact])
+    (:primary-key :hvac-refrigeration-service-coordination/technicianId)
+    (:required [:hvac-refrigeration-service-coordination/technicianId :hvac-refrigeration-service-coordination/displayName :hvac-refrigeration-service-coordination/licenseNumber :hvac-refrigeration-service-coordination/certificationExpiry :hvac-refrigeration-service-coordination/safetyScore :hvac-refrigeration-service-coordination/active :hvac-refrigeration-service-coordination/lastInspectionDate :hvac-refrigeration-service-coordination/serviceCallId])
+    (:invariant "A technician with safetyScore below 0.5 or an unresolved SafetyIncident with severity >= 4 must not be assigned to any new ServiceCall dispa")
+    (:meaning "safety-guard"))
+
+  (class :hvac-refrigeration-service-coordination/RefrigerantSupply
+    (:extends [:kotoba/Resource])
+    (:implements [:hvac-refrigeration-service-coordination/DomainGovernedArtifact])
+    (:primary-key :hvac-refrigeration-service-coordination/supplyOrderId)
+    (:required [:hvac-refrigeration-service-coordination/supplyOrderId :hvac-refrigeration-service-coordination/refrigerantType :hvac-refrigeration-service-coordination/quantity :hvac-refrigeration-service-coordination/orderedAt :hvac-refrigeration-service-coordination/deliveredAt :hvac-refrigeration-service-coordination/costUsd :hvac-refrigeration-service-coordination/supplyStatus :hvac-refrigeration-service-coordination/serviceCallId])
+    (:invariant "A ServiceCall requiring refrigerant must have a linked RefrigerantSupply in delivered state before the actor transitions to :commit; otherwi")
+    (:meaning "supply-coordinator"))
+
+  (class :hvac-refrigeration-service-coordination/EquipmentAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:hvac-refrigeration-service-coordination/DomainGovernedArtifact])
+    (:primary-key :hvac-refrigeration-service-coordination/assetId)
+    (:required [:hvac-refrigeration-service-coordination/assetId :hvac-refrigeration-service-coordination/assetType :hvac-refrigeration-service-coordination/manufacturer :hvac-refrigeration-service-coordination/modelNumber :hvac-refrigeration-service-coordination/installDate :hvac-refrigeration-service-coordination/reliabilityScore :hvac-refrigeration-service-coordination/lastServiceDate :hvac-refrigeration-service-coordination/serviceCallId])
+    (:invariant "EquipmentAsset.reliabilityScore must be recalculated after every close-service-call action using the physics.edn solver; stale scores older")
+    (:meaning "physics-probe"))
+
+  (class :hvac-refrigeration-service-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:hvac-refrigeration-service-coordination/DomainGovernedArtifact])
+    (:primary-key :hvac-refrigeration-service-coordination/decisionId)
+    (:required [:hvac-refrigeration-service-coordination/decisionId :hvac-refrigeration-service-coordination/decisionType :hvac-refrigeration-service-coordination/decidedAt :hvac-refrigeration-service-coordination/decidedBy :hvac-refrigeration-service-coordination/reasonCode :hvac-refrigeration-service-coordination/hardStop :hvac-refrigeration-service-coordination/serviceCallId])
+    (:invariant "GovernorDecision records are append-only; no existing decision may be modified or deleted, only new decisions may be appended to the ledger.")
+    (:meaning "audit-trail"))
+
+  (class :hvac-refrigeration-service-coordination/SafetyIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:hvac-refrigeration-service-coordination/DomainGovernedArtifact])
+    (:primary-key :hvac-refrigeration-service-coordination/incidentId)
+    (:required [:hvac-refrigeration-service-coordination/incidentId :hvac-refrigeration-service-coordination/incidentType :hvac-refrigeration-service-coordination/occurredAt :hvac-refrigeration-service-coordination/severity :hvac-refrigeration-service-coordination/reportedBy :hvac-refrigeration-service-coordination/resolved :hvac-refrigeration-service-coordination/technicianId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded safety event during field service, including refrigerant exposure, electrical hazard, or fall-from-height incidents."))
+
+  (relation :hvac-refrigeration-service-coordination/assignedTechnician
+    (:from :hvac-refrigeration-service-coordination/ServiceCall)
+    (:to :hvac-refrigeration-service-coordination/Technician)
+    (:foreign-key :hvac-refrigeration-service-coordination/serviceCallId))
+
+  (relation :hvac-refrigeration-service-coordination/requiresSupply
+    (:from :hvac-refrigeration-service-coordination/ServiceCall)
+    (:to :hvac-refrigeration-service-coordination/RefrigerantSupply)
+    (:foreign-key :hvac-refrigeration-service-coordination/serviceCallId))
+
+  (relation :hvac-refrigeration-service-coordination/servicedAsset
+    (:from :hvac-refrigeration-service-coordination/ServiceCall)
+    (:to :hvac-refrigeration-service-coordination/EquipmentAsset)
+    (:foreign-key :hvac-refrigeration-service-coordination/serviceCallId))
+
+  (relation :hvac-refrigeration-service-coordination/governedDecision
+    (:from :hvac-refrigeration-service-coordination/ServiceCall)
+    (:to :hvac-refrigeration-service-coordination/GovernorDecision)
+    (:foreign-key :hvac-refrigeration-service-coordination/serviceCallId))
+
+  (relation :hvac-refrigeration-service-coordination/incidentReported
+    (:from :hvac-refrigeration-service-coordination/Technician)
+    (:to :hvac-refrigeration-service-coordination/SafetyIncident)
+    (:foreign-key :hvac-refrigeration-service-coordination/technicianId))
+
+  (action :hvac-refrigeration-service-coordination/dispatch-service-call
+    (:target :hvac-refrigeration-service-coordination/ServiceCall)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a technician to an open service call, transitioning status from intake to dispatched. Requires governor approval if priority is emergency."))
+
+  (action :hvac-refrigeration-service-coordination/close-service-call
+    (:target :hvac-refrigeration-service-coordination/ServiceCall)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a service call as closed after repair completion, triggering equipment reliability score update and supply reconciliation."))
+
+  (action :hvac-refrigeration-service-coordination/escalate-governor-hold
+    (:target :hvac-refrigeration-service-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Convert a governor hold decision into a human-in-the-loop escalation for approval, following the :request-approval state-graph transition."))
+
+  (action :hvac-refrigeration-service-coordination/record-safety-incident
+    (:target :hvac-refrigeration-service-coordination/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new safety incident against a technician, updating the technician's safety score and triggering governor review if severity >= 4."))
+
+  (action :hvac-refrigeration-service-coordination/update-equipment-reliability
+    (:target :hvac-refrigeration-service-coordination/EquipmentAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculate the physics-based reliability score for an equipment asset using degradation models from physics.edn."))
+
+)
