@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceCall } from './ServiceCall.js';
+import type { Isco7127ConceptNode } from './Isco7127ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RefrigerantSupply {
+export namespace Isco7127CrosswalkEdge {
   export type PropertyKeys =
-    | 'costUsd'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'deliveredAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'orderedAt'
-    | 'quantity'
-    | 'refrigerantType'
-    | 'serviceCallId'
-    | 'supplyOrderId'
-    | 'supplyStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supplyOrders: $SingleLinkAccessor<ServiceCall>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7127ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CostUsd'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly costUsd: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +58,9 @@ export namespace RefrigerantSupply {
     /**
      *   property status: active
      *
-     *   display name: 'DeliveredAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly deliveredAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,39 +82,33 @@ export namespace RefrigerantSupply {
     /**
      *   property status: active
      *
-     *   display name: 'OrderedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly orderedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RefrigerantType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly refrigerantType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCallId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly serviceCallId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyOrderId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly supplyOrderId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SupplyStatus'
-     */
-    readonly supplyStatus: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace RefrigerantSupply {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RefrigerantSupply, RefrigerantSupply.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7127CrosswalkEdge, Isco7127CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RefrigerantSupply.Props = keyof RefrigerantSupply.Props,
-  > = $Osdk.Instance<RefrigerantSupply, OPTIONS, K>;
+    K extends keyof Isco7127CrosswalkEdge.Props = keyof Isco7127CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7127CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RefrigerantSupply.Props = keyof RefrigerantSupply.Props,
+    K extends keyof Isco7127CrosswalkEdge.Props = keyof Isco7127CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RefrigerantSupply extends $ObjectTypeDefinition {
+export interface Isco7127CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RefrigerantSupply';
-  primaryKeyApiName: 'supplyOrderId';
+  apiName: 'Isco7127CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RefrigerantSupply.ObjectSet;
-    props: RefrigerantSupply.Props;
-    linksType: RefrigerantSupply.Links;
-    strictProps: RefrigerantSupply.StrictProps;
-    requiredProps: 'supplyOrderId';
-    apiName: 'RefrigerantSupply';
-    description: 'A supply coordination record for refrigerant cylinders, filters, and consumable parts needed to complete a service call.';
-    displayName: 'Refrigerant Supply Order';
+    objectSet: Isco7127CrosswalkEdge.ObjectSet;
+    props: Isco7127CrosswalkEdge.Props;
+    linksType: Isco7127CrosswalkEdge.Links;
+    strictProps: Isco7127CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7127CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7127 concepts to external registries.';
+    displayName: 'ISCO-7127 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,24 +160,30 @@ export interface RefrigerantSupply extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supplyOrders: $ObjectMetadata.Link<ServiceCall, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7127ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'supplyOrderId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CostUsd'
+       *   display name: 'CanonicalTargetId'
        */
-      costUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +193,9 @@ export interface RefrigerantSupply extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliveredAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      deliveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +217,33 @@ export interface RefrigerantSupply extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrderedAt'
+       *   display name: 'MappingRelation'
        */
-      orderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'OntologyVerificationState'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RefrigerantType'
+       *   display name: 'RepositoryAnchorId'
        */
-      refrigerantType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCallId'
+       *   display name: 'TargetConceptCode'
        */
-      serviceCallId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyOrderId'
+       *   display name: 'TargetSchemeCode'
        */
-      supplyOrderId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SupplyStatus'
-       */
-      supplyStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface RefrigerantSupply extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RefrigerantSupply';
+    rid: 'ri.Isco7127CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'supplyOrderId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RefrigerantSupply = {
+export const Isco7127CrosswalkEdge = {
   type: 'object',
-  apiName: 'RefrigerantSupply',
+  apiName: 'Isco7127CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'supplyOrderId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RefrigerantSupply',
+    rid: 'ri.Isco7127CrosswalkEdge',
   },
-} satisfies RefrigerantSupply & { internalDoNotUseMetadata: { rid: string } } as RefrigerantSupply;
+} satisfies Isco7127CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7127CrosswalkEdge;
