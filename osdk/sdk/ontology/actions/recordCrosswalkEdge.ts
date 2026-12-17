@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace dispatchServiceCall {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    callTimestamp: {
-      displayName: 'CallTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,8 +29,8 @@ export namespace dispatchServiceCall {
       nullable: false;
       type: 'timestamp';
     };
-    customerName: {
-      displayName: 'CustomerName';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,20 +41,8 @@ export namespace dispatchServiceCall {
       nullable: false;
       type: 'boolean';
     };
-    estimatedDurationMinutes: {
-      displayName: 'EstimatedDurationMinutes';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    facilityAddress: {
-      displayName: 'FacilityAddress';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,22 +53,34 @@ export namespace dispatchServiceCall {
       nullable: false;
       type: 'string';
     };
-    priorityLevel: {
-      displayName: 'PriorityLevel';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    serviceCallId: {
-      displayName: 'ServiceCallId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace dispatchServiceCall {
   };
 
   /**
-   * Assign a technician to an open service call, transitioning status from intake to dispatched. Requires governor approval if priority is emergency.
+   * Record a verified crosswalk edge from ISCO-7127.
    */
   export interface Params {
-    readonly callTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly customerName: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedDurationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly facilityAddress: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly priorityLevel?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly serviceCallId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace dispatchServiceCall {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign a technician to an open service call, transitioning status from intake to dispatched. Requires governor approval if priority is emergency.
+     * Record a verified crosswalk edge from ISCO-7127.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: dispatchServiceCall.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<dispatchServiceCall.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assign a technician to an open service call, transitioning status from intake to dispatched. Requires governor approval if priority is emergency.
+ * Record a verified crosswalk edge from ISCO-7127.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} callTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} customerName
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationMinutes]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityAddress
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [priorityLevel]
- * @param {ActionParam.PrimitiveType<"string">} serviceCallId
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface dispatchServiceCall extends ActionDefinition<dispatchServiceCall.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'dispatchServiceCall';
-    description: 'Assign a technician to an open service call, transitioning status from intake to dispatched. Requires governor approval if priority is emergency.';
-    displayName: 'Dispatch Service Call';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-7127.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ServiceCall: {
+      Isco7127CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: dispatchServiceCall.ParamsDefinition;
-    rid: 'ri.action.dispatch-service-call';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'dispatch-service-call';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: dispatchServiceCall.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'dispatchServiceCall';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'dispatch-service-call';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const dispatchServiceCall: dispatchServiceCall = {
-  apiName: 'dispatchServiceCall',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'dispatch-service-call',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceCall } from './ServiceCall.js';
-import type { SafetyIncident } from './SafetyIncident.js';
+import type { Isco7127SchemeEntry } from './Isco7127SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Technician {
+export namespace Isco7127Receipt {
   export type PropertyKeys =
-    | 'active'
-    | 'certificationExpiry'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspectionDate'
-    | 'licenseNumber'
-    | 'safetyScore'
-    | 'serviceCallId'
-    | 'technicianId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly reportedIncidents: SafetyIncident.ObjectSet;
-    readonly technicianAssignments: $SingleLinkAccessor<ServiceCall>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7127SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CertificationExpiry'
-     */
-    readonly certificationExpiry: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,33 +70,39 @@ export namespace Technician {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SafetyScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly safetyScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCallId'
+     *   display name: 'RootCid'
      */
-    readonly serviceCallId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TechnicianId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly technicianId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace Technician {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Technician, Technician.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7127Receipt, Isco7127Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Technician.Props = keyof Technician.Props,
-  > = $Osdk.Instance<Technician, OPTIONS, K>;
+    K extends keyof Isco7127Receipt.Props = keyof Isco7127Receipt.Props,
+  > = $Osdk.Instance<Isco7127Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Technician.Props = keyof Technician.Props,
+    K extends keyof Isco7127Receipt.Props = keyof Isco7127Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Technician extends $ObjectTypeDefinition {
+export interface Isco7127Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Technician';
-  primaryKeyApiName: 'technicianId';
+  apiName: 'Isco7127Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Technician.ObjectSet;
-    props: Technician.Props;
-    linksType: Technician.Links;
-    strictProps: Technician.StrictProps;
-    requiredProps: 'technicianId';
-    apiName: 'Technician';
-    description: 'A licensed HVAC/refrigeration mechanic with certification records, availability windows, and safety credentials.';
-    displayName: 'Technician';
+    objectSet: Isco7127Receipt.ObjectSet;
+    props: Isco7127Receipt.Props;
+    linksType: Isco7127Receipt.Links;
+    strictProps: Isco7127Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7127Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7127.';
+    displayName: 'ISCO-7127 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +160,30 @@ export interface Technician extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reportedIncidents: $ObjectMetadata.Link<SafetyIncident, true>;
-      technicianAssignments: $ObjectMetadata.Link<ServiceCall, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7127SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'technicianId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CertificationExpiry'
-       */
-      certificationExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +205,39 @@ export interface Technician extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'ReceiptId'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      safetyScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCallId'
+       *   display name: 'RootCid'
        */
-      serviceCallId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TechnicianId'
+       *   display name: 'SchemeEntryId'
        */
-      technicianId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface Technician extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.Technician';
+    rid: 'ri.Isco7127Receipt';
     status: 'ACTIVE';
-    titleProperty: 'technicianId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Technician = {
+export const Isco7127Receipt = {
   type: 'object',
-  apiName: 'Technician',
+  apiName: 'Isco7127Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'technicianId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Technician',
+    rid: 'ri.Isco7127Receipt',
   },
-} satisfies Technician & { internalDoNotUseMetadata: { rid: string } } as Technician;
+} satisfies Isco7127Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7127Receipt;

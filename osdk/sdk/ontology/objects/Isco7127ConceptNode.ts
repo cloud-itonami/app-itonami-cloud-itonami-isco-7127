@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceCall } from './ServiceCall.js';
+import type { Isco7127SchemeEntry } from './Isco7127SchemeEntry.js';
+import type { Isco7127CrosswalkEdge } from './Isco7127CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentAsset {
+export namespace Isco7127ConceptNode {
   export type PropertyKeys =
-    | 'assetId'
-    | 'assetType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'installDate'
-    | 'lastServiceDate'
-    | 'manufacturer'
-    | 'modelNumber'
-    | 'reliabilityScore'
-    | 'serviceCallId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assetRecord: $SingleLinkAccessor<ServiceCall>;
+    readonly crosswalkEdges: Isco7127CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7127SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assetId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssetType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,39 +91,33 @@ export namespace EquipmentAsset {
     /**
      *   property status: active
      *
-     *   display name: 'InstallDate'
+     *   display name: 'HierarchyDepth'
      */
-    readonly installDate: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastServiceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastServiceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Manufacturer'
+     *   display name: 'ParentConceptCode'
      */
-    readonly manufacturer: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModelNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly modelNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReliabilityScore'
+     *   display name: 'SchemeEntryId'
      */
-    readonly reliabilityScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ServiceCallId'
-     */
-    readonly serviceCallId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +133,35 @@ export namespace EquipmentAsset {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentAsset, EquipmentAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7127ConceptNode, Isco7127ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentAsset.Props = keyof EquipmentAsset.Props,
-  > = $Osdk.Instance<EquipmentAsset, OPTIONS, K>;
+    K extends keyof Isco7127ConceptNode.Props = keyof Isco7127ConceptNode.Props,
+  > = $Osdk.Instance<Isco7127ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentAsset.Props = keyof EquipmentAsset.Props,
+    K extends keyof Isco7127ConceptNode.Props = keyof Isco7127ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentAsset extends $ObjectTypeDefinition {
+export interface Isco7127ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentAsset';
-  primaryKeyApiName: 'assetId';
+  apiName: 'Isco7127ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentAsset.ObjectSet;
-    props: EquipmentAsset.Props;
-    linksType: EquipmentAsset.Links;
-    strictProps: EquipmentAsset.StrictProps;
-    requiredProps: 'assetId';
-    apiName: 'EquipmentAsset';
-    description: 'An HVAC or refrigeration unit under maintenance tracking, including compressor, condenser, evaporator, and control systems.';
-    displayName: 'Equipment Asset';
+    objectSet: Isco7127ConceptNode.ObjectSet;
+    props: Isco7127ConceptNode.Props;
+    linksType: Isco7127ConceptNode.Links;
+    strictProps: Isco7127ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco7127ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-7127 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +169,43 @@ export interface EquipmentAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assetRecord: $ObjectMetadata.Link<ServiceCall, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco7127CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7127SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assetId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetId'
+       *   display name: 'CanonicalLabel'
        */
-      assetId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssetType'
+       *   display name: 'CanonicalTargetId'
        */
-      assetType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +233,33 @@ export interface EquipmentAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstallDate'
+       *   display name: 'HierarchyDepth'
        */
-      installDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastServiceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastServiceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Manufacturer'
+       *   display name: 'ParentConceptCode'
        */
-      manufacturer: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModelNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      modelNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReliabilityScore'
+       *   display name: 'SchemeEntryId'
        */
-      reliabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ServiceCallId'
-       */
-      serviceCallId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +273,21 @@ export interface EquipmentAsset extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentAsset';
+    rid: 'ri.Isco7127ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assetId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentAsset = {
+export const Isco7127ConceptNode = {
   type: 'object',
-  apiName: 'EquipmentAsset',
+  apiName: 'Isco7127ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assetId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentAsset',
+    rid: 'ri.Isco7127ConceptNode',
   },
-} satisfies EquipmentAsset & { internalDoNotUseMetadata: { rid: string } } as EquipmentAsset;
+} satisfies Isco7127ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco7127ConceptNode;

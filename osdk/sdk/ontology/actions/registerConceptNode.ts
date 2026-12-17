@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateEquipmentReliability {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assetId: {
-      displayName: 'AssetId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    assetType: {
-      displayName: 'AssetType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,38 +59,32 @@ export namespace updateEquipmentReliability {
       nullable: false;
       type: 'string';
     };
-    installDate: {
-      displayName: 'InstallDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    lastServiceDate: {
-      displayName: 'LastServiceDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    manufacturer: {
-      displayName: 'Manufacturer';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    modelNumber: {
-      displayName: 'ModelNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reliabilityScore: {
-      displayName: 'ReliabilityScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    serviceCallId: {
-      displayName: 'ServiceCallId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -98,12 +104,16 @@ export namespace updateEquipmentReliability {
   };
 
   /**
-   * Recalculate the physics-based reliability score for an equipment asset using degradation models from physics.edn.
+   * Deterministically register a ISCO-7127 concept node from the official codebook.
    */
   export interface Params {
-    readonly assetId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly assetType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,17 +123,15 @@ export namespace updateEquipmentReliability {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly installDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastServiceDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly manufacturer: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly modelNumber: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reliabilityScore?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly serviceCallId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace updateEquipmentReliability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculate the physics-based reliability score for an equipment asset using degradation models from physics.edn.
+     * Deterministically register a ISCO-7127 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateEquipmentReliability.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateEquipmentReliability.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Recalculate the physics-based reliability score for an equipment asset using degradation models from physics.edn.
+ * Deterministically register a ISCO-7127 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assetId
- * @param {ActionParam.PrimitiveType<"string">} assetType
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [installDate]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastServiceDate]
- * @param {ActionParam.PrimitiveType<"string">} manufacturer
- * @param {ActionParam.PrimitiveType<"string">} modelNumber
- * @param {ActionParam.PrimitiveType<"double">} [reliabilityScore]
- * @param {ActionParam.PrimitiveType<"string">} [serviceCallId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateEquipmentReliability extends ActionDefinition<updateEquipmentReliability.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateEquipmentReliability';
-    description: 'Recalculate the physics-based reliability score for an equipment asset using degradation models from physics.edn.';
-    displayName: 'Update Equipment Reliability';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-7127 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      EquipmentAsset: {
+      Isco7127ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateEquipmentReliability.ParamsDefinition;
-    rid: 'ri.action.update-equipment-reliability';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-equipment-reliability';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: updateEquipmentReliability.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'updateEquipmentReliability';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'update-equipment-reliability';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateEquipmentReliability: updateEquipmentReliability = {
-  apiName: 'updateEquipmentReliability',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'update-equipment-reliability',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
